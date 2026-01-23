@@ -6,16 +6,26 @@ import fetch from 'cross-fetch';
 import axios from 'axios';
 
 
+
 export class App extends Component {
-  componentDidMount(){
-    // fetch('https://jsonplaceholder.typicode.com/posts')
-    // .then(response => response.json())
-    // .then(data => console.log(data))
-    axios.get('https://jsonplaceholder.typicode.com/posts')
-    .then(response => response.data)
-    .then(data => console.log(data))
   
-  }
+   posted = false;
+
+componentDidMount() {
+  if (this.posted) return;
+  this.posted = true;
+
+  axios.put("http://localhost:3001/dishes", {
+    id: 0,
+    name: "New Dish",
+    cuisine: "New Country",
+    price: 9.99,
+    vegetarian: true
+  })
+  .then(res => console.log(res.data))
+  .catch(err => console.error(err));
+}
+
   render() {
     return (
       <div>
